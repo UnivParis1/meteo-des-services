@@ -99,12 +99,6 @@ class ApplicationCrudController extends AbstractCrudController
                ->hideOnIndex()
                ->setHelp('Provenance de la donnée depuis le JSON des applications ENT');
 
-        yield AssociationField::new('users')
-                                       ->hideOnIndex()
-                                       ->hideOnDetail()
-                                       ->hideWhenCreating()
-                                       ->hideWhenUpdating();
-
         yield ChoiceField::new('roles')->setLabel("Autorisation d'accès")
                                        ->setFormType(ChoiceType::class)
                                        ->setFormTypeOption('expanded', false)
@@ -117,5 +111,11 @@ class ApplicationCrudController extends AbstractCrudController
         yield AssociationField::new('tags')
                                            ->hideOnIndex();
                                            //->setFormTypeOption('disabled', 'disabled');
+
+        yield AssociationField::new('users')
+                                       ->hideOnIndex()
+                                       ->hideOnDetail()
+                                       ->hideWhenCreating()
+                                       ->hideWhenUpdating();
     }
 }

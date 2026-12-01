@@ -8,6 +8,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
@@ -68,10 +69,12 @@ class UserCrudController extends AbstractCrudController
                                        ->setFormTypeOption('multiple', true)
                                        ->setFormTypeOption('mapped', true)
                                        ->setChoices(UserRoles::$choicesEduAffiliations);
+        $applications = AssociationField::new("applications")
+                                       ->setFormTypeOptionIfNotSet('by_reference', false);// merci apphancer!!! https://github.com/EasyCorp/EasyAdminBundle/issues/860
 
         if ($pageName == Crud::PAGE_NEW)
             $uid->setDisabled(false);
 
-        return [$id, $uid, $estAdmin, $estSuperviseur, $displayName, $mail, $recevoirMail, $eduPersonAffiliations];
+        return [$id, $uid, $estAdmin, $estSuperviseur, $displayName, $mail, $recevoirMail, $eduPersonAffiliations, $applications];
     }
 }
