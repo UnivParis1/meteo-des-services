@@ -41,10 +41,13 @@ class ApplicationService
      * @return Application[]
      */
     public function getApplicationsSearch(SearchApplication $searchApplication): array {
-         $applications = [...$this->getApplicationByTag($searchApplication),
+        $applications = [...$this->getApplicationByTag($searchApplication),
                           ...$this->getApplicationByFilters($searchApplication)];
 
         $this->applicationsSorter->sortApplicationsByStateAndLastUpdate($applications);
+
+        // dans le cas où un mot clé tag présent dans le titre, pour enlever les doublons
+        $applications = array_unique($applications, SORT_REGULAR);
 
         return $applications;
     }
