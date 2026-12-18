@@ -45,7 +45,7 @@ $(function () {
         }
     });
 
-    $('input#maintenance_add_endingDate').datetimepicker({
+    $('input#maintenance_add_endingDate, input#maintenance_edit_endingDate').datetimepicker({
         ...optionsDtpicker,
         onSelectTime: (ct, target) => $(target).blur()
     });

@@ -44,11 +44,6 @@ class MaintenanceEditType extends AbstractType
                 'disabled' => true,
                 'constraints' => [
                     new Assert\NotBlank(),
-                    new Assert\GreaterThanOrEqual([
-                        // formate le temps actuel à la minute pour éviter de faire une comparaison sur les secondes
-                        'value' => new \DateTime((new \DateTime('now'))->format('Y-m-d H:i')),
-                        'message' => "La date de début ne peut pas être antérieure à l'heure actuelle",
-                    ]),
                 ],
                 'attr' => [
                     'min' => (new \DateTime('now'))->format(self::$format),
@@ -59,7 +54,7 @@ class MaintenanceEditType extends AbstractType
                 'html5' => false,
                 'format' => self::$format,
                 'required' => true,
-                'disabled' => true,
+                'disabled' => false,
                 'constraints' => [
                     new Assert\NotBlank(),
                     new Callback([$this, 'validateDates']),
